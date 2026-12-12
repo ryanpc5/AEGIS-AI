@@ -423,6 +423,29 @@ function svgNode(tag, attributes) {
 }
 
 function renderReasoning(report) {
+    // Language response compatibility
+    if (!report) {
+        const graph = document.getElementById(
+            "reasoning-graph"
+        );
+        const output = document.getElementById(
+            "reasoning-output"
+        );
+        const caption = document.getElementById(
+            "graph-caption"
+        );
+
+        if (graph) graph.replaceChildren();
+
+        if (output) output.textContent =
+            "No symbolic reasoning report required.";
+
+        if (caption) caption.textContent =
+            "Independent language response.";
+
+        return;
+    }
+
 
     const svg = $("reasoning-graph");
 

@@ -283,3 +283,9 @@ data/hybrid_history.json
 data/language_vocabulary.json
 data/language_examples.json
 data/language_model.json
+
+# AEGIS language intelligence private state
+data/language_vocabulary.json
+data/language_examples.json
+data/language_model.json
+*.language-backup

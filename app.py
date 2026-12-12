@@ -835,6 +835,16 @@ register_hybrid_routes(
     aegis
 )
 
+
+from core.language_web import register_language_routes
+
+register_language_routes(
+    app,
+    authenticated,
+    operation_lock,
+    aegis
+)
+
 if __name__ == "__main__":
 
     app.run(

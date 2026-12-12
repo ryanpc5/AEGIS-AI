@@ -1,0 +1,275 @@
+:root {
+    color-scheme: dark;
+    --background: #09131b;
+    --panel: #11212e;
+    --border: #263f4c;
+    --accent: #2dd4bf;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px;
+    background: #0a1721;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0;
+    color: var(--accent);
+    letter-spacing: 4px;
+}
+
+header p {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.header-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+a {
+    color: var(--accent);
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+h2, h3 {
+    color: #99f6e4;
+}
+
+p, label {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+article {
+    background: #091b28;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    min-width: 0;
+}
+
+article span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+article strong {
+    display: block;
+    color: var(--accent);
+    font-size: 20px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+textarea, select, button {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px;
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    background: #091722;
+    color: var(--text);
+    resize: vertical;
+    font-family: inherit;
+}
+
+select {
+    background: #091722;
+    color: var(--text);
+    max-width: 100%;
+}
+
+button {
+    background: #115e59;
+    color: #ccfbf1;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+button:hover:not(:disabled) {
+    background: #0f766e;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #334155;
+}
+
+button.danger {
+    background: #991b1b;
+    color: white;
+}
+
+#chat-history {
+    min-height: 150px;
+    max-height: 520px;
+    overflow-y: auto;
+    background: #091722;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.message {
+    padding: 14px;
+    border-radius: 9px;
+    margin: 10px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.message.user {
+    background: #203747;
+    margin-left: 10%;
+}
+
+.message.aegis {
+    background: #123b3c;
+    margin-right: 10%;
+}
+
+.message strong {
+    display: block;
+    color: var(--accent);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+#tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.token {
+    background: #16454b;
+    color: #99f6e4;
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+.bar-row {
+    margin: 13px 0;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+progress {
+    width: 100%;
+    height: 12px;
+    accent-color: var(--accent);
+}
+
+.evidence-item {
+    background: #091722;
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+pre {
+    background: #07131f;
+    color: #a7f3d0;
+    padding: 14px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+#notification {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    max-width: 85%;
+    background: #123b46;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+#notification:empty {
+    display: none;
+}
+
+@media (max-width: 800px) {
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .message.user,
+    .message.aegis {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}

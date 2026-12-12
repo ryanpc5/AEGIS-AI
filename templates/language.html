@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf }}">
+
+    <title>AEGIS Language Intelligence</title>
+
+    <link rel="stylesheet"
+          href="/static/language.css">
+
+    <script src="/static/language.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <h1>AEGIS AI</h1>
+        <p>LANGUAGE INTELLIGENCE CENTER</p>
+    </div>
+
+    <div class="header-links">
+        <a href="/">Main Dashboard</a>
+        <a href="/neural">Neural Intelligence</a>
+        <a href="/hybrid">Hybrid Intelligence</a>
+    </div>
+
+</header>
+
+<main>
+
+    <section class="panel">
+
+        <h2>Language Intelligence Status</h2>
+
+        <div class="metrics">
+
+            <article>
+                <span>Neural Parameters</span>
+                <strong id="parameters">--</strong>
+            </article>
+
+            <article>
+                <span>Intent Categories</span>
+                <strong id="intents">--</strong>
+            </article>
+
+            <article>
+                <span>Vocabulary Size</span>
+                <strong id="vocabulary-size">--</strong>
+            </article>
+
+            <article>
+                <span>System Status</span>
+                <strong id="system-status">--</strong>
+            </article>
+
+        </div>
+
+        <p id="model-status"></p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Independent Communication</h2>
+
+        <div id="chat-history"
+             aria-live="polite"></div>
+
+        <form id="chat-form">
+
+            <textarea id="chat-input"
+                      maxlength="500"
+                      required
+                      placeholder="Communicate with AEGIS..."
+                      rows="3"></textarea>
+
+            <button id="send-message"
+                    type="submit">
+                Send Message
+            </button>
+
+        </form>
+
+        <button id="clear-context"
+                class="secondary">
+            Clear Conversation Context
+        </button>
+
+        <p>
+            Current topic:
+            <strong id="context-topic">None</strong>
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Live Language Analysis</h2>
+
+        <div class="metrics">
+
+            <article>
+                <span>Recognized Intent</span>
+                <strong id="recognized-intent">--</strong>
+            </article>
+
+            <article>
+                <span>Semantic Topic</span>
+                <strong id="recognized-topic">--</strong>
+            </article>
+
+            <article>
+                <span>Word Count</span>
+                <strong id="word-count">--</strong>
+            </article>
+
+            <article>
+                <span>Context Used</span>
+                <strong id="context-used">--</strong>
+            </article>
+
+        </div>
+
+        <h3>Tokenized Language</h3>
+
+        <div id="tokens"></div>
+
+        <h3>Semantic Topic Matches</h3>
+
+        <div id="semantic-matches"></div>
+
+        <pre id="analysis-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Knowledge Evidence</h2>
+
+        <div id="evidence">
+            No evidence retrieved yet.
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Sentence Analyzer</h2>
+
+        <textarea id="sentence"
+                  maxlength="500"
+                  rows="3"
+                  placeholder="Enter a sentence to analyze"></textarea>
+
+        <button id="analyze">
+            Analyze Sentence
+        </button>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Vocabulary Explorer</h2>
+
+        <button id="refresh-vocabulary">
+            Refresh Vocabulary
+        </button>
+
+        <div id="vocabulary-list"></div>
+
+        <h3>Teach AEGIS Vocabulary</h3>
+
+        <textarea id="vocabulary-text"
+                  maxlength="500"
+                  rows="3"
+                  placeholder="Enter reviewed, non-private text"></textarea>
+
+        <button id="learn-vocabulary">
+            Learn Vocabulary
+        </button>
+
+        <pre id="vocabulary-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Reviewed Language Training</h2>
+
+        <textarea id="training-text"
+                  maxlength="500"
+                  rows="3"
+                  placeholder="Enter a reviewed training sentence"></textarea>
+
+        <label for="training-intent">
+            Correct intention
+        </label>
+
+        <select id="training-intent">
+
+            {% for intent in intents %}
+
+            <option value="{{ intent }}">
+                {{ intent.replace("_", " ") }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button id="record-example">
+            Save Training Example
+        </button>
+
+        <pre id="example-result"></pre>
+
+        <h3>Training Readiness</h3>
+
+        <div id="readiness"></div>
+
+        <h3>Train Neural Language Classifier</h3>
+
+        <select id="epochs">
+
+            <option value="50">50 epochs</option>
+            <option value="100" selected>
+                100 epochs
+            </option>
+            <option value="250">250 epochs</option>
+            <option value="500">500 epochs</option>
+
+        </select>
+
+        <button id="train" disabled>
+            Train Language Model
+        </button>
+
+        <pre id="training-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Neural Intent Prediction</h2>
+
+        <p>
+            Experimental classifier predictions do not
+            control AEGIS actions or override symbolic
+            language processing.
+        </p>
+
+        <textarea id="prediction-text"
+                  maxlength="500"
+                  rows="3"
+                  placeholder="Enter a previously unseen sentence"></textarea>
+
+        <button id="predict">
+            Predict Intention
+        </button>
+
+        <div id="predictions"></div>
+
+        <pre id="prediction-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Safety Controls</h2>
+
+        <button id="shutdown" class="danger">
+            Emergency Shutdown
+        </button>
+
+        <button id="resume">
+            Resume Intelligence
+        </button>
+
+        <p>
+            Language processing cannot automatically
+            execute commands or access the internet.
+        </p>
+
+    </section>
+
+    <div id="notification" role="status"></div>
+
+</main>
+
+</body>
+</html>
