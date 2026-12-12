@@ -237,3 +237,7 @@ __pycache__/
 # Scheduled intelligence temporary state
 scheduled_state/
 state_store/
+
+# Local neural intelligence state
+data/neural_model.json
+data/neural_history.json
