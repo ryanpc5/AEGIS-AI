@@ -262,3 +262,8 @@ data/neural_history.json
 # Private local intelligence memory
 data/knowledge.json
 data/learning_history.json
+
+# Private hybrid intelligence state
+data/hybrid_model.json
+data/hybrid_examples.json
+data/hybrid_history.json
