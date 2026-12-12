@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf }}">
+
+    <title>AEGIS AI | Intelligence Command Center</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='dashboard.js') }}">
+    </script>
+</head>
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="small-orb">A</div>
+        <div>
+            <h1>AEGIS AI</h1>
+            <span class="eyebrow">
+                INTELLIGENCE COMMAND CENTER
+            </span>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <span id="system-status" class="status">
+            CONNECTING
+        </span>
+
+        <button id="logout" class="secondary">
+            Logout
+        </button>
+    </div>
+
+</header>
+
+<nav class="navigation">
+
+    <button data-page="overview" class="active">
+        Overview
+    </button>
+
+    <button data-page="communication">
+        Communicate
+    </button>
+
+    <button data-page="knowledge">
+        Memory
+    </button>
+
+    <button data-page="analytics">
+        Learning
+    </button>
+
+    <button data-page="research">
+        Research
+    </button>
+
+    <button data-page="source">
+        Source code
+    </button>
+
+    <button data-page="activity">
+        Activity
+    </button>
+
+</nav>
+
+<main class="container">
+
+    <div id="notification"
+         role="status"
+         aria-live="polite"></div>
+
+    <!-- OVERVIEW -->
+
+    <section id="overview" class="page">
+
+        <div class="panel mission">
+            <p class="eyebrow">PRIMARY DIRECTIVE</p>
+            <h2>Our mission</h2>
+            <p>{{ mission }}</p>
+        </div>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <span>Stored observations</span>
+                <strong id="memory-count">--</strong>
+            </div>
+
+            <div class="metric">
+                <span>Learning cycles</span>
+                <strong id="learning-count">--</strong>
+            </div>
+
+            <div class="metric">
+                <span>Daily autonomy cycles</span>
+                <strong id="cycle-count">--</strong>
+            </div>
+
+            <div class="metric">
+                <span>Review success rate</span>
+                <strong id="success-rate">--</strong>
+            </div>
+
+        </div>
+
+        <div class="two-column">
+
+            <div class="panel">
+
+                <h2>Intelligence architecture</h2>
+
+                <div class="brain-network">
+
+                    <svg viewBox="0 0 400 300"
+                         aria-label="AEGIS architecture">
+
+                        <g class="network-lines">
+                            <line x1="200" y1="150"
+                                  x2="65" y2="50"/>
+                            <line x1="200" y1="150"
+                                  x2="200" y2="40"/>
+                            <line x1="200" y1="150"
+                                  x2="335" y2="50"/>
+                            <line x1="200" y1="150"
+                                  x2="65" y2="240"/>
+                            <line x1="200" y1="150"
+                                  x2="200" y2="260"/>
+                            <line x1="200" y1="150"
+                                  x2="335" y2="240"/>
+                        </g>
+
+                        <g class="network-nodes">
+                            <circle cx="65" cy="50" r="20"/>
+                            <circle cx="200" cy="40" r="20"/>
+                            <circle cx="335" cy="50" r="20"/>
+                            <circle cx="65" cy="240" r="20"/>
+                            <circle cx="200" cy="260" r="20"/>
+                            <circle cx="335" cy="240" r="20"/>
+                        </g>
+
+                        <g class="network-labels">
+                            <text x="65" y="85">Memory</text>
+                            <text x="200" y="75">Reasoning</text>
+                            <text x="335" y="85">Learning</text>
+                            <text x="65" y="275">Research</text>
+                            <text x="200" y="295">Autonomy</text>
+                            <text x="335" y="275">Ethics</text>
+                        </g>
+
+                        <circle class="core-ring"
+                                cx="200" cy="150" r="52"/>
+
+                        <circle class="core-center"
+                                cx="200" cy="150" r="38"/>
+
+                        <text class="core-label"
+                              x="200" y="155">AEGIS</text>
+
+                    </svg>
+
+                </div>
+
+                <p class="muted">
+                    Architecture visualization, not
+                    biological brain activity.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Autonomous intelligence</h2>
+
+                <label for="cycles">
+                    Intelligence cycles
+                </label>
+
+                <select id="cycles">
+                    <option value="1">1 cycle</option>
+                    <option value="2">2 cycles</option>
+                    <option value="3">3 cycles</option>
+                    <option value="4">4 cycles</option>
+                    <option value="5">5 cycles</option>
+                </select>
+
+                <button id="start-autonomy">
+                    START INTELLIGENCE
+                </button>
+
+                <button id="emergency-stop"
+                        class="danger">
+                    EMERGENCY SHUTDOWN
+                </button>
+
+                <button id="resume"
+                        class="secondary">
+                    Resume operations
+                </button>
+
+                <pre id="autonomy-result">
+Awaiting operator authorization.
+                </pre>
+
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Current mission priorities</h2>
+
+            <div id="objectives"></div>
+
+        </div>
+
+    </section>
+
+    <!-- COMMUNICATION -->
+
+    <section id="communication" class="page" hidden>
+
+        <div class="panel">
+
+            <h2>Communicate with AEGIS</h2>
+
+            <p class="muted">
+                Ask AEGIS to analyze a mission topic.
+                This interface uses symbolic reasoning,
+                not a conversational language model.
+            </p>
+
+            <div id="chat-history" class="chat-history">
+
+                <div class="message aegis-message">
+                    AEGIS: Ready for your instructions.
+                </div>
+
+            </div>
+
+            <form id="chat-form">
+
+                <input id="chat-input"
+                       maxlength="500"
+                       placeholder="Analyze clean energy..."
+                       required>
+
+                <button type="submit">
+                    SEND QUERY
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Reasoning connections</h2>
+
+            <svg id="reasoning-graph"
+                 viewBox="0 0 600 300"
+                 aria-label="Logical knowledge connections">
+            </svg>
+
+            <p id="graph-caption" class="muted">
+                Submit an analysis request to display
+                structured knowledge connections.
+            </p>
+
+            <pre id="reasoning-output"></pre>
+
+        </div>
+
+    </section>
+
+    <!-- MEMORY -->
+
+    <section id="knowledge" class="page" hidden>
+
+        <div class="panel">
+
+            <h2>Persistent knowledge explorer</h2>
+
+            <form id="memory-form">
+
+                <input id="memory-search"
+                       placeholder="Search stored knowledge">
+
+                <button type="submit">SEARCH</button>
+
+            </form>
+
+            <p id="memory-summary"></p>
+
+            <div id="memory-results"></div>
+
+        </div>
+
+    </section>
+
+    <!-- LEARNING -->
+
+    <section id="analytics" class="page" hidden>
+
+        <div class="panel">
+
+            <h2>Adaptive learning analytics</h2>
+
+            <canvas id="learning-chart"
+                    width="700" height="260">
+            </canvas>
+
+            <p class="muted">
+                Cumulative learning cycles within the
+                latest 100 recorded learning events.
+            </p>
+
+            <pre id="learning-performance"></pre>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Research learning priorities</h2>
+
+            <div id="learning-priorities"></div>
+
+        </div>
+
+    </section>
+
+    <!-- RESEARCH -->
+
+    <section id="research" class="page" hidden>
+
+        <div class="panel">
+
+            <h2>Research approval center</h2>
+
+            <p class="muted">
+                AEGIS cannot authorize its own internet
+                retrieval or observation storage.
+            </p>
+
+            <label for="research-topic">
+                Research objective
+            </label>
+
+            <select id="research-topic">
+
+                {% for topic in topics %}
+                <option>{{ topic }}</option>
+                {% endfor %}
+
+            </select>
+
+            <button id="plan-research">
+                GENERATE RESEARCH PLAN
+            </button>
+
+            <div id="research-plan"></div>
+
+            <div id="research-candidates"></div>
+
+        </div>
+
+    </section>
+
+    <!-- SOURCE CODE -->
+
+    <section id="source" class="page" hidden>
+
+        <div class="panel">
+
+            <h2>Intelligence source code</h2>
+
+            <p class="muted">
+                Read-only access to approved modules.
+                Source code is not automatically rewritten.
+            </p>
+
+            <select id="source-module"></select>
+
+            <button id="load-source">
+                VIEW MODULE
+            </button>
+
+            <p id="source-summary"></p>
+
+            <pre id="source-output"
+                 class="source-code"></pre>
+
+        </div>
+
+    </section>
+
+    <!-- ACTIVITY -->
+
+    <section id="activity" class="page" hidden>
+
+        <div class="panel">
+
+            <h2>Persistent intelligence activity</h2>
+
+            <button id="refresh-activity">
+                REFRESH ACTIVITY
+            </button>
+
+            <div id="activity-list"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    AEGIS AI · Original symbolic intelligence ·
+    Human-controlled operations
+</footer>
+
+</body>
+</html>
