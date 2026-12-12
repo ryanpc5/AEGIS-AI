@@ -1,1 +1,9 @@
-[]
+[
+    {
+        "id": "2ebb27ed-4c75-46cb-89a4-7cc4f1d528c4",
+        "timestamp": "2026-12-12T13:12:17.684804+00:00",
+        "status": "COMPLETED",
+        "completed_cycles": 1,
+        "elapsed_seconds": 0.54
+    }
+]
