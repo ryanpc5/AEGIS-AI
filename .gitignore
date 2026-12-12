@@ -245,3 +245,20 @@ data/neural_history.json
 # Local neural intelligence state
 data/neural_model.json
 data/neural_history.json
+
+# AEGIS local databases
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+
+# Installation backups
+*.neural-backup
+
+# Local neural memory
+data/neural_model.json
+data/neural_history.json
+
+# Private local intelligence memory
+data/knowledge.json
+data/learning_history.json
