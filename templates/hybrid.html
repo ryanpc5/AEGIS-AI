@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf }}">
+
+    <title>AEGIS Hybrid Intelligence</title>
+
+    <link rel="stylesheet"
+          href="/static/hybrid.css">
+
+    <script src="/static/hybrid.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <h1>AEGIS AI</h1>
+        <p>HYBRID INTELLIGENCE CENTER</p>
+    </div>
+
+    <a href="/">Main Dashboard</a>
+
+</header>
+
+<main>
+
+    <section class="panel">
+
+        <h2>System Status</h2>
+
+        <div class="metrics">
+
+            <article>
+                <span>Architecture</span>
+                <strong id="architecture">--</strong>
+            </article>
+
+            <article>
+                <span>Parameters</span>
+                <strong id="parameters">--</strong>
+            </article>
+
+            <article>
+                <span>Reviewed Examples</span>
+                <strong id="examples">--</strong>
+            </article>
+
+            <article>
+                <span>System Status</span>
+                <strong id="system-status">--</strong>
+            </article>
+
+        </div>
+
+        <p id="model-status"></p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Training Readiness</h2>
+
+        <div id="readiness"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Intelligence Architecture</h2>
+
+        <canvas id="network"
+                width="800"
+                height="420"></canvas>
+
+        <p>
+            Architecture visualization.
+            Connections do not represent actual weights.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Research Analysis</h2>
+
+        <label for="topic">Research topic</label>
+
+        <select id="topic">
+
+            {% for topic in topics %}
+
+            <option value="{{ topic }}">
+                {{ topic }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button id="analyze">Analyze Topic</button>
+
+        <div class="metrics">
+
+            <article>
+                <span>Symbolic Priority</span>
+                <strong id="symbolic-score">--</strong>
+            </article>
+
+            <article>
+                <span>Neural Score</span>
+                <strong id="neural-score">--</strong>
+            </article>
+
+            <article>
+                <span>Hybrid Priority</span>
+                <strong id="hybrid-score">--</strong>
+            </article>
+
+            <article>
+                <span>Neural Influence</span>
+                <strong id="neural-influence">--</strong>
+            </article>
+
+        </div>
+
+        <h3>Intelligence Features</h3>
+
+        <div id="features"></div>
+
+        <pre id="analysis-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Reviewed Feedback</h2>
+
+        <p>
+            Is researching the selected topic useful
+            at the present time?
+        </p>
+
+        <button id="positive-feedback">
+            Yes - Useful
+        </button>
+
+        <button id="negative-feedback"
+                class="secondary">
+            No - Not Useful
+        </button>
+
+        <pre id="feedback-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Research Priority Rankings</h2>
+
+        <button id="rank">Rank Research Topics</button>
+
+        <div id="rankings"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Hybrid Neural Training</h2>
+
+        <label for="epochs">Training epochs</label>
+
+        <select id="epochs">
+
+            <option value="100">100</option>
+            <option value="500">500</option>
+            <option value="1000" selected>1000</option>
+            <option value="2000">2000</option>
+
+        </select>
+
+        <button id="train" disabled>
+            Train Hybrid Model
+        </button>
+
+        <pre id="training-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Training Performance</h2>
+
+        <canvas id="performance-chart"
+                width="800"
+                height="300"></canvas>
+
+        <p>
+            Teal: validation accuracy.
+            Gold: validation loss on a separate scale.
+        </p>
+
+        <button id="history">
+            Refresh Training History
+        </button>
+
+        <pre id="history-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Safety Controls</h2>
+
+        <button id="shutdown" class="danger">
+            Emergency Shutdown
+        </button>
+
+        <button id="resume">
+            Resume Intelligence
+        </button>
+
+        <p>
+            Hybrid recommendations are advisory.
+            External actions require human approval.
+        </p>
+
+    </section>
+
+    <div id="notification" role="status"></div>
+
+</main>
+
+</body>
+</html>

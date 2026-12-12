@@ -272,3 +272,9 @@ data/hybrid_history.json
 data/hybrid_model.json
 data/hybrid_examples.json
 data/hybrid_history.json
+
+# Hybrid dashboard backups and private state
+*.hybrid-backup
+data/hybrid_model.json
+data/hybrid_examples.json
+data/hybrid_history.json

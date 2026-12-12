@@ -825,6 +825,16 @@ register_neural_routes(
     aegis
 )
 
+
+from core.hybrid_web import register_hybrid_routes
+
+register_hybrid_routes(
+    app,
+    authenticated,
+    operation_lock,
+    aegis
+)
+
 if __name__ == "__main__":
 
     app.run(
