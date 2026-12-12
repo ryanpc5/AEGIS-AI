@@ -267,3 +267,8 @@ data/learning_history.json
 data/hybrid_model.json
 data/hybrid_examples.json
 data/hybrid_history.json
+
+# Private hybrid intelligence state
+data/hybrid_model.json
+data/hybrid_examples.json
+data/hybrid_history.json
