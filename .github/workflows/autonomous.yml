@@ -1,0 +1,95 @@
+name: AEGIS Scheduled Intelligence
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aegis-scheduled-intelligence
+  cancel-in-progress: false
+
+jobs:
+  intelligence:
+    if: ${{ vars.AEGIS_SCHEDULED_ENABLED == 'true' }}
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 5
+
+    env:
+      AEGIS_SCHEDULED_ENABLED: ${{ vars.AEGIS_SCHEDULED_ENABLED }}
+
+    steps:
+      - name: Load AEGIS source code
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Load persistent intelligence state
+        uses: actions/checkout@v4
+        with:
+          ref: aegis-state
+          path: state_store
+
+      - name: Restore scheduled memory
+        shell: bash
+        run: |
+          set -e
+
+          mkdir -p data scheduled_state
+
+          cp -a state_store/data/. data/
+          cp -a state_store/scheduled_state/. scheduled_state/
+
+      - name: Execute scheduled intelligence
+        id: intelligence
+        shell: bash
+        run: |
+          timeout --signal=TERM 180s python scheduled_runner.py
+
+      - name: Preserve intelligence state
+        if: ${{ always() && steps.intelligence.outcome != 'skipped' }}
+        shell: bash
+        run: |
+          set -e
+
+          test -d state_store/.git
+          test -d scheduled_state
+
+          mkdir -p state_store/data
+          mkdir -p state_store/scheduled_state
+
+          for file in knowledge.json learning_history.json safety.db autonomy.db
+          do
+            if [ -f "data/$file" ]; then
+              cp "data/$file" "state_store/data/$file"
+            fi
+          done
+
+          for file in history.json latest_report.json
+          do
+            if [ -f "scheduled_state/$file" ]; then
+              cp "scheduled_state/$file" "state_store/scheduled_state/$file"
+            fi
+          done
+
+          cd state_store
+
+          git config user.name "AEGIS Scheduled Intelligence"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data scheduled_state
+
+          if git diff --cached --quiet; then
+            echo "No intelligence state changes."
+          else
+            git commit -m "Save scheduled intelligence state"
+            git push origin HEAD:aegis-state
+          fi
