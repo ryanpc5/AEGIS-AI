@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf }}">
+
+    <title>AEGIS Memory Intelligence</title>
+
+    <link rel="stylesheet"
+          href="/static/language.css">
+
+    <script src="/static/conversation.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <h1>AEGIS AI</h1>
+        <p>LONG-TERM MEMORY INTELLIGENCE CENTER</p>
+    </div>
+
+    <div class="header-links">
+
+        <a href="/">Main Dashboard</a>
+        <a href="/language">Language Intelligence</a>
+        <a href="/neural">Neural Intelligence</a>
+        <a href="/hybrid">Hybrid Intelligence</a>
+
+    </div>
+
+</header>
+
+<main>
+
+    <section class="panel">
+
+        <h2>Memory Intelligence Status</h2>
+
+        <div class="metrics">
+
+            <article>
+                <span>Total Memories</span>
+                <strong id="total">0</strong>
+            </article>
+
+            <article>
+                <span>Episodic Memories</span>
+                <strong id="episodic">0</strong>
+            </article>
+
+            <article>
+                <span>Semantic Memories</span>
+                <strong id="semantic">0</strong>
+            </article>
+
+            <article>
+                <span>Saved Preferences</span>
+                <strong id="preference">0</strong>
+            </article>
+
+        </div>
+
+        <p>
+            Persistent local storage.
+            Automatic conversation saving is disabled.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Context-Aware Communication</h2>
+
+        <div id="chat-history"
+             aria-live="polite"></div>
+
+        <form id="chat-form">
+
+            <textarea id="message"
+                      maxlength="500"
+                      rows="3"
+                      required
+                      placeholder="Communicate with AEGIS"></textarea>
+
+            <button type="submit" id="send">
+                Send Message
+            </button>
+
+        </form>
+
+        <h3>Retrieved Memories</h3>
+
+        <div id="recalled"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Save Reviewed Memory</h2>
+
+        <label for="category">Memory category</label>
+
+        <select id="category">
+
+            <option value="episodic">Episodic</option>
+            <option value="semantic">Semantic</option>
+            <option value="preference">Preference</option>
+
+        </select>
+
+        <textarea id="topic"
+                  maxlength="100"
+                  rows="1"
+                  placeholder="Memory topic"></textarea>
+
+        <textarea id="content"
+                  maxlength="1000"
+                  rows="4"
+                  placeholder="Reviewed information to remember"></textarea>
+
+        <label for="importance">
+            Memory importance
+        </label>
+
+        <select id="importance">
+
+            <option value="0.25">Low — 25%</option>
+            <option value="0.5" selected>Normal — 50%</option>
+            <option value="0.75">High — 75%</option>
+            <option value="1">Critical — 100%</option>
+
+        </select>
+
+        <button id="save">Save Memory</button>
+
+        <pre id="save-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Memory Retrieval</h2>
+
+        <textarea id="query"
+                  maxlength="500"
+                  rows="2"
+                  placeholder="Search previous memories"></textarea>
+
+        <button id="search">
+            Retrieve Relevant Memories
+        </button>
+
+        <div id="search-results"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Persistent Memory Explorer</h2>
+
+        <button id="refresh">
+            Refresh Memories
+        </button>
+
+        <div id="memory-list"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Memory Management</h2>
+
+        <p>
+            You control which information AEGIS retains.
+        </p>
+
+        <button id="clear" class="danger">
+            Delete All Conversational Memories
+        </button>
+
+        <p>
+            This deletes records from the conversational
+            database, not the separate research knowledge
+            or neural training files.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Safety Controls</h2>
+
+        <button id="shutdown" class="danger">
+            Emergency Shutdown
+        </button>
+
+        <button id="resume">
+            Resume Intelligence
+        </button>
+
+    </section>
+
+    <div id="notification" role="status"></div>
+
+</main>
+
+</body>
+</html>

@@ -289,3 +289,10 @@ data/language_vocabulary.json
 data/language_examples.json
 data/language_model.json
 *.language-backup
+
+# AEGIS private conversational memory
+data/conversation.db
+data/conversation.db-wal
+data/conversation.db-shm
+data/conversation.db-journal
+*.conversation-backup

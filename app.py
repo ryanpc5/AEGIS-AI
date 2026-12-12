@@ -845,6 +845,15 @@ register_language_routes(
     aegis
 )
 
+
+from core.conversation_web import register_conversation_routes
+
+register_conversation_routes(
+    app,
+    authenticated,
+    operation_lock
+)
+
 if __name__ == "__main__":
 
     app.run(
