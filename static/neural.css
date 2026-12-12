@@ -1,0 +1,170 @@
+:root {
+    color-scheme: dark;
+    --background: #07111c;
+    --panel: #101f2d;
+    --border: #253c4b;
+    --accent: #2dd4bf;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    background: #0b1825;
+    border-bottom: 1px solid var(--border);
+    gap: 15px;
+}
+
+h1 {
+    color: var(--accent);
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+header p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+a {
+    color: var(--accent);
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: var(--accent);
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.metrics article {
+    padding: 16px;
+    background: #091722;
+    border-radius: 8px;
+}
+
+.metrics span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.metrics strong {
+    display: block;
+    margin-top: 10px;
+    color: var(--accent);
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+button, select {
+    padding: 12px;
+    border: 1px solid #2b6269;
+    border-radius: 6px;
+    background: #12343e;
+    color: #ccfbf1;
+    margin: 6px;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1a5058;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.danger {
+    background: #641f27;
+    border-color: #ef4444;
+    color: white;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    background: #081521;
+    border-radius: 8px;
+}
+
+pre {
+    padding: 16px;
+    background: #081521;
+    color: #99f6e4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 400px;
+    overflow: auto;
+    border-radius: 6px;
+}
+
+.muted, footer {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 700px) {
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    button {
+        min-height: 44px;
+    }
+}

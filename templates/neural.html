@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf }}">
+
+    <title>AEGIS Neural Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='neural.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='neural.js') }}">
+    </script>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>AEGIS AI</h1>
+        <p>Neural Intelligence Center</p>
+    </div>
+
+    <a href="/">Main Dashboard</a>
+</header>
+
+<main>
+
+    <section class="panel">
+        <h2>System Status</h2>
+        <p id="system-state">Connecting...</p>
+
+        <div class="metrics">
+            <article>
+                <span>Architecture</span>
+                <strong id="architecture">--</strong>
+            </article>
+
+            <article>
+                <span>Parameters</span>
+                <strong id="parameters">--</strong>
+            </article>
+
+            <article>
+                <span>Training Accuracy</span>
+                <strong id="accuracy">--</strong>
+            </article>
+
+            <article>
+                <span>Prediction Loss</span>
+                <strong id="loss">--</strong>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Neural Network Visualization</h2>
+
+        <canvas id="network"
+                width="900"
+                height="420">
+        </canvas>
+
+        <p class="muted">
+            Cyan connections represent positive weights.
+            Red connections represent negative weights.
+            Brighter connections represent larger magnitudes.
+        </p>
+
+        <button id="refresh-weights">
+            Refresh Neural Network
+        </button>
+    </section>
+
+    <section class="panel">
+        <h2>Neural Training</h2>
+
+        <label for="epochs">Training epochs</label>
+
+        <select id="epochs">
+            <option value="1000">1,000 epochs</option>
+            <option value="3000">3,000 epochs</option>
+            <option value="5000">5,000 epochs</option>
+        </select>
+
+        <button id="train">Begin Training</button>
+
+        <pre id="training-result">Awaiting instructions.</pre>
+    </section>
+
+    <section class="panel">
+        <h2>Training History</h2>
+
+        <canvas id="history-chart"
+                width="900"
+                height="300">
+        </canvas>
+
+        <p class="muted">
+            Recorded prediction loss across training samples.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>Interactive Neural Prediction</h2>
+
+        <label for="input-a">Input A</label>
+        <select id="input-a">
+            <option value="0">0</option>
+            <option value="1">1</option>
+        </select>
+
+        <label for="input-b">Input B</label>
+        <select id="input-b">
+            <option value="0">0</option>
+            <option value="1">1</option>
+        </select>
+
+        <button id="predict">Generate Prediction</button>
+
+        <pre id="prediction-result">Awaiting inputs.</pre>
+    </section>
+
+    <section class="panel">
+        <h2>Learned Weights and Biases</h2>
+
+        <button id="inspect">
+            Inspect Neural Parameters
+        </button>
+
+        <pre id="weights-result">
+Read-only neural parameter explorer.
+        </pre>
+    </section>
+
+    <section class="panel">
+        <h2>Safety Controls</h2>
+
+        <button class="danger" id="shutdown">
+            EMERGENCY SHUTDOWN
+        </button>
+
+        <button id="resume">
+            Resume AEGIS
+        </button>
+
+        <p id="notification" role="status"></p>
+    </section>
+
+    <footer>
+        AEGIS AI — Independent Neural Research System.
+        Experimental XOR learning model.
+    </footer>
+
+</main>
+</body>
+</html>

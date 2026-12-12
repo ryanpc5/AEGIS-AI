@@ -814,6 +814,17 @@ def resume():
 # MODULE 11: START PRIVATE WEBSITE
 # ==========================================
 
+
+# Neural Intelligence Dashboard
+from core.neural_web import register_neural_routes
+
+register_neural_routes(
+    app,
+    authenticated,
+    operation_lock,
+    aegis
+)
+
 if __name__ == "__main__":
 
     app.run(
