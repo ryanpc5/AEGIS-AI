@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# AEGIS private operational databases
+data/safety.db
+data/safety.db-*
+data/*.tmp
+
+# Private configuration
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
