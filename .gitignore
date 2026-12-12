@@ -234,3 +234,6 @@ data/*.tmp
 # Python cache
 __pycache__/
 *.pyc
+# Scheduled intelligence temporary state
+scheduled_state/
+state_store/

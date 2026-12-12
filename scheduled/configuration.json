@@ -1,0 +1,10 @@
+{
+    "system": "AEGIS AI",
+    "scheduled_operations_enabled": false,
+    "cycles_per_activation": 1,
+    "maximum_daily_activations": 4,
+    "maximum_runtime_seconds": 180,
+    "automatic_internet_research": false,
+    "automatic_code_modification": false,
+    "human_oversight_required": true
+}
