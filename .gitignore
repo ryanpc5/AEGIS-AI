@@ -278,3 +278,8 @@ data/hybrid_history.json
 data/hybrid_model.json
 data/hybrid_examples.json
 data/hybrid_history.json
+
+# Private AEGIS language intelligence state
+data/language_vocabulary.json
+data/language_examples.json
+data/language_model.json
