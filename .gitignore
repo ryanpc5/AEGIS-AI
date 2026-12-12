@@ -303,3 +303,10 @@ data/knowledge_graph.db-wal
 data/knowledge_graph.db-shm
 data/knowledge_graph.db-journal
 *.graph-backup
+
+# AEGIS private problem solving data
+data/problem_solver.db
+data/problem_solver.db-wal
+data/problem_solver.db-shm
+data/problem_solver.db-journal
+*.problem-backup

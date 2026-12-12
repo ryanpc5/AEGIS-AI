@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf }}">
+
+    <title>AEGIS Problem Solving</title>
+
+    <link rel="stylesheet"
+          href="/static/problem.css">
+
+    <script src="/static/problem.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>AEGIS AI</h1>
+
+    <p>ADVANCED PROBLEM SOLVING INTELLIGENCE</p>
+
+    <nav>
+        <a href="/">Main Dashboard</a>
+        <a href="/neural">Neural Intelligence</a>
+        <a href="/hybrid">Hybrid Intelligence</a>
+        <a href="/language">Language Intelligence</a>
+        <a href="/conversation">Memory Intelligence</a>
+        <a href="/graph">Knowledge Graph</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="metrics">
+
+        <article>
+            <span>Saved Solutions</span>
+            <strong id="saved-count">0</strong>
+        </article>
+
+        <article>
+            <span>Reviewed Outcomes</span>
+            <strong id="feedback-count">0</strong>
+        </article>
+
+        <article>
+            <span>Strategies</span>
+            <strong id="strategy-count">4</strong>
+        </article>
+
+        <article>
+            <span>System Status</span>
+            <strong id="system-status">LOADING</strong>
+        </article>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Problem Definition</h2>
+
+        <label for="problem">Describe your objective</label>
+
+        <textarea id="problem"
+                  maxlength="500"
+                  rows="5"
+                  placeholder="Describe a problem for AEGIS to analyze."></textarea>
+
+        <label for="budget">Maximum budget</label>
+
+        <input id="budget"
+               type="number"
+               min="0"
+               placeholder="Optional">
+
+        <label for="days">Maximum time in days</label>
+
+        <input id="days"
+               type="number"
+               min="0"
+               placeholder="Optional">
+
+        <h3>Operator-supplied estimates</h3>
+
+        <p>Leave unknown estimates blank.
+           Use the same currency as your budget.</p>
+
+        <div id="estimates"></div>
+
+        <button id="solve">
+            Analyze Problem
+        </button>
+
+        <p id="analysis-status"></p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Problem Decomposition</h2>
+
+        <div id="decomposition"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Candidate Solution Rankings</h2>
+
+        <div id="candidates"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Recommended Approach</h2>
+
+        <div id="recommendation"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Supporting Evidence</h2>
+
+        <pre id="evidence"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Research Questions</h2>
+
+        <div id="questions"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Uncertainty and Limitations</h2>
+
+        <div id="limitations"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Reviewed Solution History</h2>
+
+        <button id="history-refresh">
+            Refresh History
+        </button>
+
+        <div id="history"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Safety Controls</h2>
+
+        <button id="shutdown" class="danger">
+            Emergency Shutdown
+        </button>
+
+        <button id="resume">
+            Resume Intelligence
+        </button>
+
+    </section>
+
+    <div id="notification" role="status"></div>
+
+</main>
+
+<footer>
+    AEGIS AI · Independent problem solving
+    · Human review required
+</footer>
+
+</body>
+</html>

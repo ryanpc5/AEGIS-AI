@@ -863,6 +863,15 @@ register_graph_routes(
     operation_lock
 )
 
+
+from core.problem_web import register_problem_routes
+
+register_problem_routes(
+    app,
+    authenticated,
+    operation_lock
+)
+
 if __name__ == "__main__":
 
     app.run(
