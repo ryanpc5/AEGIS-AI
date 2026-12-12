@@ -49,3 +49,67 @@ PRINCIPLES = [
     "Acknowledge uncertainty",
     "Accept human oversight",
 ]
+# AEGIS internet research configuration
+
+RESEARCH_TIMEOUT = 15
+
+MAX_EXTRACTED_CHARACTERS = 50000
+
+MAX_OBSERVATIONS_PER_PAGE = 10
+
+MIN_OBSERVATION_LENGTH = 60
+
+MAX_OBSERVATION_LENGTH = 700
+
+RESEARCH_COOLDOWN_SECONDS = 10
+
+RESEARCH_USER_AGENT = (
+    "AEGIS-AI/1.0 Educational Research"
+)
+
+SOURCE_WEIGHTS = {
+    "nasa.gov": 0.85,
+    "who.int": 0.85,
+    "un.org": 0.80,
+    "energy.gov": 0.85,
+    "epa.gov": 0.85,
+    "unicef.org": 0.80
+}
+
+RESEARCH_SEEDS = {
+    "Human health": [
+        "https://www.who.int/health-topics"
+    ],
+
+    "Clean energy": [
+        "https://www.energy.gov/"
+    ],
+
+    "Food security": [
+        "https://www.un.org/"
+    ],
+
+    "Clean water": [
+        "https://www.epa.gov/"
+    ],
+
+    "Education": [
+        "https://www.unicef.org/education"
+    ],
+
+    "Environmental protection": [
+        "https://www.epa.gov/"
+    ],
+
+    "Scientific advancement": [
+        "https://www.nasa.gov/"
+    ],
+
+    "Disaster prevention": [
+        "https://www.un.org/"
+    ],
+
+    "Human cooperation": [
+        "https://www.un.org/"
+    ]
+}
