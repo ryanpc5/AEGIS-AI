@@ -16,5 +16,23 @@
                 "recommendation": "Gather evidence and request human review"
             }
         }
+    },
+    {
+        "id": "295bfc45-9143-4c0a-971f-88cafe245cbc",
+        "type": "learning_cycle",
+        "timestamp": "2026-12-12T13:14:08.862638+00:00",
+        "details": {
+            "topic": "Food security",
+            "observations": 0,
+            "conclusions": 0,
+            "contradictions": 0,
+            "hypotheses": 0,
+            "knowledge_gaps": 9,
+            "strategy": {
+                "mode": "Initial learning",
+                "recommended_topic": "Human health",
+                "recommendation": "Gather evidence and request human review"
+            }
+        }
     }
 ]
