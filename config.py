@@ -113,3 +113,27 @@ RESEARCH_SEEDS = {
         "https://www.un.org/"
     ]
 }
+
+# STEP 8 AUTONOMY CONFIGURATION
+
+AUTONOMY_MAX_CYCLES = 5
+
+AUTONOMY_MAX_DAILY_CYCLES = 20
+
+AUTONOMY_MAX_SESSION_SECONDS = 300
+
+AUTONOMY_CYCLE_INTERVAL = 10
+
+AUTONOMY_HISTORY_LIMIT = 10000
+
+MISSION_WEIGHTS = {
+    "Human health": 100,
+    "Clean water": 100,
+    "Food security": 100,
+    "Disaster prevention": 95,
+    "Clean energy": 95,
+    "Environmental protection": 95,
+    "Education": 90,
+    "Scientific advancement": 90,
+    "Human cooperation": 90
+}
