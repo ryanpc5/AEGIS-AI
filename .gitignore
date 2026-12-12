@@ -296,3 +296,10 @@ data/conversation.db-wal
 data/conversation.db-shm
 data/conversation.db-journal
 *.conversation-backup
+
+# AEGIS private knowledge graph
+data/knowledge_graph.db
+data/knowledge_graph.db-wal
+data/knowledge_graph.db-shm
+data/knowledge_graph.db-journal
+*.graph-backup

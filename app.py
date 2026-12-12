@@ -854,6 +854,15 @@ register_conversation_routes(
     operation_lock
 )
 
+
+from core.graph_web import register_graph_routes
+
+register_graph_routes(
+    app,
+    authenticated,
+    operation_lock
+)
+
 if __name__ == "__main__":
 
     app.run(

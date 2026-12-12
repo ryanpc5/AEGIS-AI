@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf }}">
+
+    <title>AEGIS Knowledge Graph</title>
+
+    <link rel="stylesheet"
+          href="/static/graph.css">
+
+    <script src="/static/graph.js" defer></script>
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <h1>AEGIS AI</h1>
+        <p>KNOWLEDGE GRAPH INTELLIGENCE CENTER</p>
+    </div>
+
+    <nav>
+        <a href="/">Main Dashboard</a>
+        <a href="/neural">Neural Intelligence</a>
+        <a href="/hybrid">Hybrid Intelligence</a>
+        <a href="/language">Language Intelligence</a>
+        <a href="/conversation">Memory Intelligence</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="metrics">
+
+        <article>
+            <span>Concepts</span>
+            <strong id="concepts">0</strong>
+        </article>
+
+        <article>
+            <span>Relationships</span>
+            <strong id="relationships">0</strong>
+        </article>
+
+        <article>
+            <span>Contradictions</span>
+            <strong id="contradictions">0</strong>
+        </article>
+
+        <article>
+            <span>System Status</span>
+            <strong id="status">LOADING</strong>
+        </article>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Interactive Knowledge Network</h2>
+
+        <input id="graph-query"
+               maxlength="100"
+               placeholder="Filter graph by concept">
+
+        <button id="refresh">
+            Refresh Knowledge Graph
+        </button>
+
+        <svg id="network"
+             viewBox="0 0 900 600"
+             role="img"
+             aria-label="Interactive knowledge graph">
+        </svg>
+
+        <p id="graph-summary"></p>
+
+        <label for="concept-select">
+            Explore a concept
+        </label>
+
+        <select id="concept-select"></select>
+
+        <div id="selected-concept"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Add Reviewed Relationship</h2>
+
+        <label for="subject">Subject</label>
+        <input id="subject" maxlength="100">
+
+        <label for="relation">Relationship</label>
+
+        <select id="relation">
+
+            {% for relation in relations %}
+
+            <option value="{{ relation }}">
+                {{ relation }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label for="object">Object</label>
+        <input id="object" maxlength="100">
+
+        <label for="source">Evidence source</label>
+
+        <input id="source"
+               maxlength="300"
+               value="operator reviewed">
+
+        <label for="confidence">
+            Assigned confidence (0 to 1)
+        </label>
+
+        <input id="confidence"
+               type="number"
+               min="0"
+               max="1"
+               step="0.05"
+               value="0.8">
+
+        <label class="check">
+
+            <input id="negative" type="checkbox">
+
+            Negative or opposing claim
+
+        </label>
+
+        <button id="add">
+            Save Reviewed Relationship
+        </button>
+
+        <pre id="add-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Knowledge Search</h2>
+
+        <input id="search-query"
+               maxlength="100"
+               placeholder="Search relationships">
+
+        <button id="search">
+            Search Knowledge
+        </button>
+
+        <div id="search-results"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Multi-Step Relationship Explorer</h2>
+
+        <label for="start">Starting concept</label>
+        <input id="start" maxlength="100">
+
+        <label for="destination">
+            Destination concept
+        </label>
+
+        <input id="destination" maxlength="100">
+
+        <button id="path">
+            Find Relationship Path
+        </button>
+
+        <pre id="path-result"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Logical Inference Intelligence</h2>
+
+        <button id="infer">
+            Generate Logical Inferences
+        </button>
+
+        <div id="inference-results"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Relationship Discovery</h2>
+
+        <button id="discover">
+            Discover Potential Relationships
+        </button>
+
+        <div id="hypothesis-results"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Contradiction Detection</h2>
+
+        <button id="detect">
+            Detect Conflicting Claims
+        </button>
+
+        <pre id="conflict-results"></pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Safety Controls</h2>
+
+        <button id="shutdown" class="danger">
+            Emergency Shutdown
+        </button>
+
+        <button id="resume">
+            Resume Intelligence
+        </button>
+
+    </section>
+
+    <div id="notification" role="status"></div>
+
+</main>
+
+<footer>
+    AEGIS AI · Independent graph intelligence
+    · Human-reviewed knowledge
+</footer>
+
+</body>
+</html>
