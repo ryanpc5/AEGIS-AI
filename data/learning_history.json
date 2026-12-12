@@ -34,5 +34,23 @@
                 "recommendation": "Gather evidence and request human review"
             }
         }
+    },
+    {
+        "id": "433182b2-c83a-4345-9ce7-d0c220b4c691",
+        "type": "learning_cycle",
+        "timestamp": "2026-12-12T19:36:49.031933+00:00",
+        "details": {
+            "topic": "Clean water",
+            "observations": 0,
+            "conclusions": 0,
+            "contradictions": 0,
+            "hypotheses": 0,
+            "knowledge_gaps": 9,
+            "strategy": {
+                "mode": "Initial learning",
+                "recommended_topic": "Human health",
+                "recommendation": "Gather evidence and request human review"
+            }
+        }
     }
 ]
