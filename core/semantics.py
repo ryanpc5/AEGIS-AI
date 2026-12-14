@@ -1,3 +1,4 @@
+from core.semantic_vocabulary import EXPANDED_TOPICS, TOPIC_PHRASES
 from core.tokenizer import Tokenizer
 
 INTENTS = (
@@ -188,22 +189,51 @@ class SemanticEngine:
 
     def identify_topics(self, text):
 
-        keywords = set(
-            self.tokenizer.keywords(text)
-        )
+        tokens = self.tokenizer.tokenize(text)
+        keywords = set(self.tokenizer.keywords(text))
+        keywords.update(tokens)
+
+        normalized = " ".join(tokens)
+
+        expanded = set(keywords)
+
+        for word in keywords:
+
+            if len(word) > 4 and word.endswith("ies"):
+                expanded.add(word[:-3] + "y")
+
+            if len(word) > 4 and word.endswith("es"):
+                expanded.add(word[:-2])
+
+            if len(word) > 3 and word.endswith("s"):
+                expanded.add(word[:-1])
 
         results = []
 
-        for topic, words in TOPIC_WORDS.items():
+        for topic, original_words in TOPIC_WORDS.items():
 
-            matches = keywords.intersection(words)
+            vocabulary = (
+                original_words
+                | EXPANDED_TOPICS.get(topic, set())
+            )
 
-            if matches:
+            matches = expanded.intersection(vocabulary)
+
+            phrases = [
+                phrase
+                for phrase in TOPIC_PHRASES.get(topic, ())
+                if self.contains_phrase(normalized, phrase)
+            ]
+
+            score = len(matches) + 5 * len(phrases)
+
+            if score:
 
                 results.append({
                     "topic": topic,
-                    "score": len(matches),
-                    "matched_words": sorted(matches)
+                    "score": score,
+                    "matched_words": sorted(matches),
+                    "matched_phrases": phrases
                 })
 
         return sorted(

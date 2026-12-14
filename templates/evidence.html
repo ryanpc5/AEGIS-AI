@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="csrf-token"
+          content="{{ session.get('csrf', '') }}">
+
+    <title>AEGIS AI | Evidence Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='evidence.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='evidence.js') }}">
+    </script>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>AEGIS AI</h1>
+        <p>ADVANCED EVIDENCE INTELLIGENCE</p>
+    </div>
+
+    <span id="system-status">CONNECTING</span>
+</header>
+
+<nav>
+    <a href="/">Main Dashboard</a>
+    <a href="/language">Language</a>
+    <a href="/conversation">Memory</a>
+    <a href="/graph">Knowledge Graph</a>
+    <a href="/integration">Unified Intelligence</a>
+    <a href="/evidence">Evidence Intelligence</a>
+</nav>
+
+<main>
+
+    <section class="metrics">
+
+        <article class="panel">
+            <h3>Intelligence Modules</h3>
+            <strong id="module-count">--</strong>
+        </article>
+
+        <article class="panel">
+            <h3>Knowledge Entries</h3>
+            <strong id="knowledge-count">--</strong>
+        </article>
+
+        <article class="panel">
+            <h3>Reviewed Evidence</h3>
+            <strong id="reviewed-count">--</strong>
+        </article>
+
+        <article class="panel">
+            <h3>Validation Checks</h3>
+            <strong id="validation-count">--</strong>
+        </article>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Scientific Communication</h2>
+
+        <form id="question-form">
+
+            <label for="question">
+                Ask a scientific question
+            </label>
+
+            <textarea
+                id="question"
+                maxlength="500"
+                required
+                placeholder="What is a black hole?"
+            ></textarea>
+
+            <div class="controls">
+
+                <span id="character-count">
+                    0 / 500
+                </span>
+
+                <button id="analyze-button"
+                        type="submit">
+                    Analyze Scientific Evidence
+                </button>
+
+                <button id="clear-button"
+                        type="button">
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="request-status"
+           role="status"
+           aria-live="polite"></p>
+
+        <h3>AEGIS Response</h3>
+
+        <pre id="answer"
+             aria-live="polite">Awaiting a question.</pre>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Intelligence Pipeline</h2>
+
+        <div id="pipeline">
+            No completed intelligence operation.
+        </div>
+
+        <p id="processing-time"></p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Scientific Evidence</h2>
+
+        <h3>Claims</h3>
+        <div id="claims">No claims available.</div>
+
+        <h3>References</h3>
+        <div id="references">No references available.</div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Answer Validation</h2>
+
+        <p id="validation-status">
+            Awaiting validation.
+        </p>
+
+        <div id="validation-checks"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Scientific Uncertainty</h2>
+
+        <p id="uncertainty">
+            No answer evaluated.
+        </p>
+
+        <p>
+            Internal answer validation does not establish
+            independent scientific accuracy.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Scientific Knowledge Library</h2>
+
+        <p id="library-status">
+            Loading knowledge statistics.
+        </p>
+
+        <div id="library-categories"></div>
+
+        <button id="refresh-button" type="button">
+            Refresh System Status
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    AEGIS AI | Independent Evidence Intelligence
+</footer>
+
+</body>
+</html>

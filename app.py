@@ -872,6 +872,42 @@ register_problem_routes(
     operation_lock
 )
 
+from core.generative_web import register_generative_routes
+register_generative_routes(app, authenticated, operation_lock)
+
+
+from core.integration_web import register_integration_routes
+
+register_integration_routes(
+    app,
+    authenticated,
+    operation_lock
+)
+
+
+from core.evidence_web import register_evidence_routes
+
+register_evidence_routes(
+    app,
+    authenticated,
+    operation_lock
+)
+
+
+
+from core.evidence_gateway import register_evidence_gateway
+
+register_evidence_gateway(
+    app,
+    operation_lock,
+    routes=(
+        "/api/communicate",
+        "/api/language/chat",
+        "/api/conversation/chat"
+    )
+)
+
+
 if __name__ == "__main__":
 
     app.run(

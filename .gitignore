@@ -310,3 +310,45 @@ data/problem_solver.db-wal
 data/problem_solver.db-shm
 data/problem_solver.db-journal
 *.problem-backup
+
+# Private generative data
+data/generative/
+*.gen-backup
+
+# Private generative model backups
+/data/generative/backups/
+data/knowledge_library/
+backups/language_v1/
+backups/retrieval_v1/
+backups/relevance_v1/
+
+backups/evidence_v1/
+
+backups/evidence_web_v1/
+
+backups/evidence_integration_v1/
+
+backups/evidence_language_v1/
+
+backups/evidence_unified_v1/
+
+backups/evidence_dashboard_v1/
+
+backups/unified_testing_v1/
+
+# AEGIS private runtime and recovery files
+/backups/
+/data/
+/aegis_*.txt
+/.env
+/.env.*
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.pt
+*.pem
+*.key
+__pycache__/
+*.pyc

@@ -136,6 +136,21 @@ class LanguageIntelligence:
 
     def respond(self, message, previous_topic=None):
 
+        from core.retrieval_language import RetrievalLanguage
+
+        original = self._respond_original(
+            message, previous_topic
+        )
+
+        if original.get("status") != "RESPONDED":
+            return original
+
+        return RetrievalLanguage().enhance(
+            message, original
+        )
+
+    def _respond_original(self, message, previous_topic=None):
+
         if self.ethics.is_shutdown():
 
             return {

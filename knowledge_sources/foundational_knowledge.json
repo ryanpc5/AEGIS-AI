@@ -1,0 +1,162 @@
+[
+    {
+        "title": "Gravity",
+        "category": "Physics",
+        "domain": "Scientific advancement",
+        "content": "Gravity is an interaction associated with mass and energy. Newtonian gravity describes attraction between masses. General relativity describes gravity through the curvature of spacetime.",
+        "keywords": "gravity gravitation mass spacetime force relativity acceleration",
+        "source": "https://science.nasa.gov/"
+    },
+    {
+        "title": "Atoms",
+        "category": "Chemistry",
+        "domain": "Scientific advancement",
+        "content": "Atoms are the basic units of chemical elements. An atom contains a nucleus with protons and usually neutrons, surrounded by electrons. The number of protons determines its element.",
+        "keywords": "atom atoms proton neutron electron element chemistry",
+        "source": "https://openstax.org/"
+    },
+    {
+        "title": "Living Cells",
+        "category": "Biology",
+        "domain": "Human health",
+        "content": "Cells are the fundamental structural and functional units of living organisms. Cells contain genetic information and carry out processes necessary for life.",
+        "keywords": "cell cells biology organisms dna cellular life",
+        "source": "https://openstax.org/"
+    },
+    {
+        "title": "Cancer",
+        "category": "Medicine",
+        "domain": "Human health",
+        "content": "Cancer is a group of diseases involving abnormal cells that grow uncontrollably and may invade surrounding tissues or spread to other parts of the body. Treatment depends on the type and stage of cancer.",
+        "keywords": "cancer tumor oncology disease abnormal cells",
+        "source": "https://www.cancer.gov/about-cancer"
+    },
+    {
+        "title": "The Human Brain",
+        "category": "Neuroscience",
+        "domain": "Human health",
+        "content": "The human brain processes sensory information, coordinates movement and supports memory, learning, emotion and decision-making. Neurons communicate through electrical and chemical signaling.",
+        "keywords": "brain neuroscience neurons cognition memory nervous system",
+        "source": "https://www.ninds.nih.gov/"
+    },
+    {
+        "title": "Calculus",
+        "category": "Mathematics",
+        "domain": "Scientific advancement",
+        "content": "Calculus is a branch of mathematics concerned with change and accumulation. Differential calculus studies rates of change, while integral calculus studies accumulated quantities.",
+        "keywords": "calculus mathematics derivative integral limits",
+        "source": "https://openstax.org/"
+    },
+    {
+        "title": "Black Holes",
+        "category": "Astronomy",
+        "domain": "Scientific advancement",
+        "content": "A black hole is a region of spacetime bounded by an event horizon from within which light cannot escape to distant observers. Some black holes form through the gravitational collapse of massive stars.",
+        "keywords": "black hole black holes gravity event horizon astronomy",
+        "source": "https://science.nasa.gov/universe/black-holes/"
+    },
+    {
+        "title": "Plate Tectonics",
+        "category": "Earth science",
+        "domain": "Scientific advancement",
+        "content": "Plate tectonics describes the movement of large sections of Earth's lithosphere. Interactions between tectonic plates contribute to earthquakes, volcanic activity and mountain formation.",
+        "keywords": "earth geology tectonic plates continents earthquakes",
+        "source": "https://www.usgs.gov/"
+    },
+    {
+        "title": "Computer Algorithms",
+        "category": "Computer science",
+        "domain": "Scientific advancement",
+        "content": "An algorithm is a defined sequence of computational steps used to solve a problem or perform a task. Algorithms can process information, search data and perform calculations.",
+        "keywords": "algorithm algorithms computer computing programming software",
+        "source": "https://www.nist.gov/"
+    },
+    {
+        "title": "Artificial Intelligence",
+        "category": "Artificial intelligence",
+        "domain": "Scientific advancement",
+        "content": "Artificial intelligence concerns computational systems designed to perform tasks involving capabilities such as learning, reasoning, perception or language processing. AI systems do not necessarily possess consciousness or human-level understanding.",
+        "keywords": "artificial intelligence ai machine learning neural network",
+        "source": "https://www.nist.gov/artificial-intelligence"
+    },
+    {
+        "title": "Engineering Design",
+        "category": "Engineering",
+        "domain": "Scientific advancement",
+        "content": "Engineering design applies scientific and mathematical knowledge to develop solutions under practical constraints. It involves requirements, analysis, prototyping, testing and refinement.",
+        "keywords": "engineering design prototype invention testing",
+        "source": "https://www.nasa.gov/"
+    },
+    {
+        "title": "Solar Energy",
+        "category": "Energy science",
+        "domain": "Clean energy",
+        "content": "Solar energy originates from the Sun. Photovoltaic solar panels convert sunlight into electricity using semiconductor materials. Solar thermal systems capture sunlight as heat.",
+        "keywords": "solar energy sunlight photovoltaic panels electricity renewable",
+        "source": "https://www.energy.gov/eere/solar"
+    },
+    {
+        "title": "Plant Growth",
+        "category": "Agriculture",
+        "domain": "Food security",
+        "content": "Plant growth depends on factors including light, water, temperature, carbon dioxide and mineral nutrients. Photosynthesis allows plants to convert light energy into chemical energy stored in organic molecules.",
+        "keywords": "plant plants growth photosynthesis agriculture nutrients crops",
+        "source": "https://www.usda.gov/"
+    },
+    {
+        "title": "Climate Change",
+        "category": "Environmental science",
+        "domain": "Environmental protection",
+        "content": "Climate change refers to long-term changes in climate patterns. Current global warming is primarily driven by human activities that increase atmospheric greenhouse gas concentrations.",
+        "keywords": "climate change warming carbon emissions greenhouse environment",
+        "source": "https://science.nasa.gov/climate-change/"
+    },
+    {
+        "title": "Safe Drinking Water",
+        "category": "Water science",
+        "domain": "Clean water",
+        "content": "Safe drinking water must meet applicable health standards for microbial and chemical contaminants. Water treatment may involve filtration, disinfection and other processes selected for the contaminants present.",
+        "keywords": "clean drinking water purification filtration sanitation potable",
+        "source": "https://www.epa.gov/ground-water-and-drinking-water"
+    },
+    {
+        "title": "Education and Learning",
+        "category": "Education",
+        "domain": "Education",
+        "content": "Education supports the development of knowledge, skills and understanding. Effective learning can involve practice, feedback, retrieval of information and opportunities to apply knowledge.",
+        "keywords": "education learning school teaching students knowledge",
+        "source": "https://www.unicef.org/education"
+    },
+    {
+        "title": "Historical Research",
+        "category": "History",
+        "domain": "Human cooperation",
+        "content": "Historical research investigates past events using evidence such as documents, artifacts and testimony. Historians evaluate sources, context and competing interpretations.",
+        "keywords": "history historical research evidence civilization",
+        "source": "https://www.loc.gov/"
+    },
+    {
+        "title": "Human Rights",
+        "category": "Human society",
+        "domain": "Human cooperation",
+        "content": "Human rights concern fundamental freedoms and protections belonging to people. The Universal Declaration of Human Rights was adopted by the United Nations General Assembly in 1948.",
+        "keywords": "human rights freedom equality dignity society",
+        "source": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+    },
+    {
+        "title": "Ethics",
+        "category": "Philosophy",
+        "domain": "Human cooperation",
+        "content": "Ethics is the branch of philosophy concerned with moral reasoning and questions about right and wrong. Ethical frameworks may consider consequences, duties, rights and virtues.",
+        "keywords": "ethics philosophy morality moral reasoning responsibility",
+        "source": "https://plato.stanford.edu/"
+    },
+    {
+        "title": "Natural Disaster Risk Reduction",
+        "category": "Disaster prevention",
+        "domain": "Disaster prevention",
+        "content": "Disaster risk reduction aims to reduce exposure and vulnerability to hazards. Preparedness, early warning systems, resilient infrastructure and evacuation planning can reduce harm from natural hazards.",
+        "keywords": "natural disasters disaster prevention earthquake flood hurricane preparedness",
+        "source": "https://www.undrr.org/"
+    }
+]

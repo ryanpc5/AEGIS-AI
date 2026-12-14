@@ -323,7 +323,9 @@ $("chat-form").addEventListener(
 
             renderMemories(
                 "recalled",
-                result.recalled_memories
+                Array.isArray(result.recalled_memories)
+                    ? result.recalled_memories
+                    : []
             );
 
             $("message").value = "";

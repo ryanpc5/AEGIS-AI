@@ -309,9 +309,20 @@ $("chat-form").addEventListener(
             $("context-topic").textContent =
                 result.conversation_topic || "None";
 
-            renderAnalysis(result.analysis);
+            renderAnalysis(result.analysis || {});
 
-            renderEvidence(result.evidence);
+            if (result.evidence_pipeline_used === true) {
+
+                // The validated answer already contains
+                // its scientific claims and references.
+
+                renderEvidence([]);
+
+            } else {
+
+                renderEvidence(result.evidence || []);
+
+            }
 
         } catch (error) {
 

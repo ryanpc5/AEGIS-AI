@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf }}">
+
+    <title>AEGIS AI | Integrated Intelligence</title>
+
+    <link rel="stylesheet"
+          href="/static/integration.css">
+
+    <script src="/static/integration.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <h1>AEGIS AI</h1>
+        <p>Integrated Intelligence Center</p>
+    </div>
+
+    <span id="system-status" class="status">
+        CONNECTING
+    </span>
+</header>
+
+<nav>
+    <a href="/">Main Dashboard</a>
+    <a href="/language">Language</a>
+    <a href="/neural">Neural</a>
+    <a href="/generative">Generative</a>
+    <a href="/conversation">Memory</a>
+    <a href="/graph">Knowledge Graph</a>
+    <a href="/problem">Problem Solving</a>
+    <a href="/evidence">Evidence Intelligence</a>
+    <a href="/integration" class="active">Integration</a>
+</nav>
+
+<main>
+
+    <section class="metrics">
+
+        <article class="metric">
+            <span>Intelligence engines</span>
+            <strong id="engine-count">--</strong>
+        </article>
+
+        <article class="metric">
+            <span>Neural checkpoint</span>
+            <strong id="checkpoint-status">--</strong>
+        </article>
+
+        <article class="metric">
+            <span>External AI</span>
+            <strong>None</strong>
+        </article>
+
+        <article class="metric">
+            <span>Human oversight</span>
+            <strong>Required</strong>
+        </article>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Integrated Intelligence Input</h2>
+
+        <form id="integration-form">
+
+            <label for="prompt">
+                Ask AEGIS a question
+            </label>
+
+            <textarea
+                id="prompt"
+                maxlength="500"
+                required
+                placeholder="How can humanity improve access to clean energy?"
+            ></textarea>
+
+            <div class="controls">
+
+                <div>
+                    <label for="token-count">
+                        Maximum new tokens
+                    </label>
+
+                    <input
+                        id="token-count"
+                        type="number"
+                        min="1"
+                        max="80"
+                        value="40"
+                        required>
+                </div>
+
+                <div>
+                    <label for="temperature">
+                        Temperature
+                    </label>
+
+                    <input
+                        id="temperature"
+                        type="number"
+                        min="0.1"
+                        max="2.0"
+                        step="0.1"
+                        value="0.5"
+                        required>
+                </div>
+
+            </div>
+
+            <label class="checkbox-label">
+                <input type="checkbox"
+                       id="include-problem">
+                Include advanced problem solving
+            </label>
+
+            <button id="analyze-button" type="submit">
+                Analyze with AEGIS
+            </button>
+
+        </form>
+
+        <p id="notice" role="status" aria-live="polite">
+            Ready for an intelligence request.
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Intelligence Coordination</h2>
+
+        <div class="architecture">
+
+            <div class="architecture-node">
+                User Input
+            </div>
+
+            <div class="connector"></div>
+
+            <div class="architecture-node safety">
+                Ethics and Safety
+            </div>
+
+            <div class="connector"></div>
+
+            <div class="architecture-node">
+                Integration Engine
+            </div>
+
+            <div class="connector"></div>
+
+            <div class="engine-grid">
+
+                <div id="node-neural">Neural</div>
+                <div id="node-language">Language</div>
+                <div id="node-memory">Memory</div>
+                <div id="node-graph">Knowledge Graph</div>
+                <div id="node-reasoning">Reasoning</div>
+                <div id="node-problem">Problem Solving</div>
+                <div id="node-evidence">Evidence Intelligence</div>
+
+            </div>
+
+            <div class="connector"></div>
+
+            <div class="architecture-node">
+                Integrated Report
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="panel evidence-primary">
+
+        <h2>Unified Intelligence Response</h2>
+
+        <p class="description">
+            Coordinated answer from AEGIS.
+            Scientific validation checks consistency,
+            not independent scientific truth.
+        </p>
+
+        <div class="evidence-metrics">
+
+            <div>
+                <span>Communication path</span>
+                <strong id="evidence-path">--</strong>
+            </div>
+
+            <div>
+                <span>Scientific evidence</span>
+                <strong id="evidence-available">--</strong>
+            </div>
+
+            <div>
+                <span>Pipeline stages</span>
+                <strong id="evidence-stage-count">--</strong>
+            </div>
+
+            <div>
+                <span>Consistency checks</span>
+                <strong id="evidence-validation-count">--</strong>
+            </div>
+
+        </div>
+
+        <h3>Final Coordinated Answer</h3>
+
+        <pre id="final-response"
+             aria-live="polite">Awaiting analysis.</pre>
+
+        <h3>Evidence Readiness and Uncertainty</h3>
+
+        <pre id="evidence-uncertainty">Awaiting analysis.</pre>
+
+    </section>
+
+    <section class="results-grid">
+
+        <article class="panel evidence-panel">
+
+            <h2>Scientific Claims</h2>
+
+            <p class="description">
+                Claims assembled from relevant,
+                operator-reviewed scientific entries.
+            </p>
+
+            <pre id="evidence-claims">Awaiting analysis.</pre>
+
+        </article>
+
+        <article class="panel evidence-panel">
+
+            <h2>Scientific References</h2>
+
+            <p class="description">
+                Stored references have not been
+                independently verified online.
+            </p>
+
+            <pre id="evidence-references">Awaiting analysis.</pre>
+
+        </article>
+
+        <article class="panel evidence-panel">
+
+            <h2>Scientific Processing Pipeline</h2>
+
+            <pre id="evidence-pipeline">Awaiting analysis.</pre>
+
+        </article>
+
+        <article class="panel evidence-panel">
+
+            <h2>Answer Consistency Validation</h2>
+
+            <pre id="evidence-validation">Awaiting analysis.</pre>
+
+        </article>
+
+    </section>
+
+    <section class="results-grid">
+
+        <article class="panel">
+            <h2>Neural Generation</h2>
+            <p class="description">
+                EXPERIMENTAL ONLY. Unverified transformer output, not scientific evidence.
+            </p>
+            <pre id="neural-output">Awaiting analysis.</pre>
+        </article>
+
+        <article class="panel">
+            <h2>Language Intelligence</h2>
+            <p class="description">
+                Coordinated language response. See the primary answer above.
+            </p>
+            <pre id="language-output">Awaiting analysis.</pre>
+        </article>
+
+        <article class="panel">
+            <h2>Conversational Memory</h2>
+            <p class="description">
+                Relevant previously reviewed memories.
+            </p>
+            <pre id="memory-output">Awaiting analysis.</pre>
+        </article>
+
+        <article class="panel">
+            <h2>Knowledge Graph</h2>
+            <p class="description">
+                Retrieved stored claims, not verified facts.
+            </p>
+            <pre id="graph-output">Awaiting analysis.</pre>
+        </article>
+
+        <article class="panel">
+            <h2>Symbolic Reasoning</h2>
+            <p class="description">
+                Conclusions, contradictions and hypotheses.
+            </p>
+            <pre id="reasoning-output">Awaiting analysis.</pre>
+        </article>
+
+        <article class="panel">
+            <h2>Advanced Problem Solving</h2>
+            <p class="description">
+                Candidate strategies requiring human review.
+            </p>
+            <pre id="problem-output">Awaiting analysis.</pre>
+        </article>
+
+    </section>
+
+    <section class="panel">
+        <h2>Integration Report</h2>
+        <pre id="integration-output">Awaiting analysis.</pre>
+    </section>
+
+    <section class="panel">
+        <h2>Limitations and Uncertainty</h2>
+        <pre id="limitations-output">
+Generated information requires human review.
+        </pre>
+    </section>
+
+    <section class="panel">
+
+        <h2>Human Oversight and Safety</h2>
+
+        <div class="controls">
+
+            <button id="shutdown-button"
+                    type="button"
+                    class="danger">
+                Emergency Shutdown
+            </button>
+
+            <button id="resume-button"
+                    type="button"
+                    class="secondary">
+                Resume Operations
+            </button>
+
+        </div>
+
+        <p class="description">
+            These controls apply to the local AEGIS system.
+            Scheduled GitHub Actions require separate controls.
+        </p>
+
+    </section>
+
+    <section class="panel">
+        <details>
+            <summary>Complete Raw Intelligence Report</summary>
+            <pre id="raw-output">Awaiting analysis.</pre>
+        </details>
+    </section>
+
+</main>
+
+<footer>
+    AEGIS AI | Independent Experimental Intelligence
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,414 @@
+:root {
+    color-scheme: dark;
+    --background: #080f19;
+    --panel: #101c2b;
+    --border: #28404e;
+    --accent: #2dd4bf;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 5%;
+    background: #0c1724;
+    border-bottom: 1px solid var(--border);
+}
+
+h1 {
+    color: var(--accent);
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+.brand p {
+    margin: 4px 0 0;
+    color: var(--muted);
+}
+
+h2 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-top: 0;
+}
+
+.status {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.online {
+    color: #86efac;
+    border-color: #166534;
+}
+
+.status.stopped {
+    color: #fca5a5;
+    border-color: #991b1b;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 5%;
+    background: #0b1420;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+    background: #134e4a;
+    color: white;
+}
+
+main {
+    width: 92%;
+    max-width: 1500px;
+    margin: 24px auto;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.metric,
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.metric strong {
+    display: block;
+    margin-top: 6px;
+    color: var(--accent);
+    font-size: 24px;
+}
+
+.panel {
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+textarea,
+input[type="number"] {
+    width: 100%;
+    background: #09131f;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+button {
+    background: #0f766e;
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.danger {
+    background: #991b1b;
+}
+
+.secondary {
+    background: transparent;
+    border-color: #0d9488;
+    color: var(--accent);
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.description,
+#notice {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #09131f;
+    border: 1px solid #203342;
+    border-radius: 7px;
+    padding: 15px;
+    min-height: 100px;
+    max-height: 500px;
+    overflow: auto;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.architecture {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.architecture-node {
+    background: #0c302f;
+    border: 1px solid #0d9488;
+    border-radius: 7px;
+    padding: 12px;
+    max-width: 360px;
+    margin: auto;
+}
+
+.architecture-node.safety {
+    background: #302514;
+    border-color: #b45309;
+}
+
+.connector {
+    height: 25px;
+    width: 2px;
+    background: #476573;
+    margin: auto;
+}
+
+.engine-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.engine-grid div {
+    background: #0b1623;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 14px 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.engine-grid div.used {
+    background: #103c38;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+summary {
+    cursor: pointer;
+    color: var(--accent);
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .metrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 16px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .metric strong {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 450px) {
+    .engine-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* AEGIS UNIFIED EVIDENCE PANELS V1 */
+
+.evidence-primary {
+    border: 1px solid #0891b2;
+    border-left: 4px solid #22d3ee;
+}
+
+.evidence-primary h2,
+.evidence-panel h2 {
+    color: #38bdf8;
+}
+
+.evidence-primary h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.evidence-metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.evidence-metrics > div {
+    min-width: 0;
+    background: #101f30;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.evidence-metrics span {
+    display: block;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+}
+
+.evidence-metrics strong {
+    display: block;
+    color: #67e8f9;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+}
+
+#final-response {
+    font-size: 1rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: none;
+}
+
+.evidence-panel pre,
+#evidence-uncertainty {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 480px;
+    overflow-y: auto;
+}
+
+#node-evidence.used {
+    border-color: #22d3ee;
+    color: #67e8f9;
+    background: rgba(8, 145, 178, 0.15);
+}
+
+@media (max-width: 600px) {
+
+    .evidence-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .evidence-metrics > div {
+        padding: 10px;
+    }
+
+    #final-response {
+        font-size: 0.95rem;
+    }
+}
